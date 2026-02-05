@@ -1,0 +1,24 @@
+services:
+  - type: cron
+    name: fontanar-cron
+    env: python
+    region: oregon
+    buildCommand: |
+      pip install mysql-connector-python==8.0.33
+      pip install pandas==1.5.3
+      pip install gspread==5.11.0
+      pip install google-auth==2.22.0
+      pip install python-dotenv==1.0.0
+    startCommand: python fontanar_render.py
+    schedule: "*/1 * * * *"  # Cada minuto
+    envVars:
+      - key: DB_HOST
+        value: 34.148.152.58
+      - key: DB_USER
+        value: Bavaria
+      - key: DB_PASSWORD
+        value: Wy3fCdvjnmeX6AH0YbmF
+      - key: GOOGLE_SHEET_ID
+        value: 1_oJo9G0C-s78soF7aXhM7ETnrMxeJPzdcpnEfPf7_BU
+      - key: GOOGLE_CREDS_JSON
+        sync: false  # Se sube manualmente

@@ -1,0 +1,5 @@
+mysql-connector-python==8.0.33
+pandas==1.5.3
+gspread==5.11.0
+google-auth==2.22.0
+python-dotenv==1.0.0
